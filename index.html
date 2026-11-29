@@ -49,6 +49,7 @@ body{
     position:relative;
     width:100%;
     height:100vh;
+    height:100dvh;
     overflow:hidden;
 }
 
@@ -63,9 +64,9 @@ body{
 
     width:100%;
     height:100vh;
+    height:100dvh;
 
     display:flex;
-
     justify-content:center;
     align-items:center;
 
@@ -87,6 +88,11 @@ body{
     overflow-y:auto;
 
     scrollbar-width:none;
+
+    /*
+       Safari fix
+    */
+    -webkit-overflow-scrolling:touch;
 }
 
 .page::-webkit-scrollbar{
@@ -95,7 +101,6 @@ body{
 
 .page.active{
     opacity:1;
-
     visibility:visible;
 
     transform:
@@ -112,7 +117,6 @@ body{
     content:"";
 
     position:absolute;
-
     inset:0;
 
     background:
@@ -140,7 +144,6 @@ body{
     content:"";
 
     position:absolute;
-
     inset:0;
 
     background:
@@ -152,7 +155,6 @@ body{
         );
 
     pointer-events:none;
-
     z-index:-1;
 }
 
@@ -163,9 +165,7 @@ body{
 
 .page-content{
     position:relative;
-
     width:min(650px,100%);
-
     text-align:center;
 }
 
@@ -176,9 +176,7 @@ body{
 
 #page1 .page-content{
     display:flex;
-
     flex-direction:column;
-
     align-items:center;
 }
 
@@ -189,7 +187,6 @@ body{
     max-width:68vw;
 
     object-fit:contain;
-
     margin-bottom:15px;
 
     animation:
@@ -244,7 +241,6 @@ body{
     display:flex;
 
     justify-content:center;
-
     align-items:center;
 
     gap:18px;
@@ -269,7 +265,6 @@ body{
     display:flex;
 
     justify-content:center;
-
     align-items:center;
 
     cursor:pointer;
@@ -412,11 +407,9 @@ body{
     position:absolute;
 
     right:-3px;
-
     bottom:10px;
 
     width:110px;
-
     height:90px;
 
     object-fit:contain;
@@ -462,7 +455,6 @@ body{
     align-items:flex-start;
 
     padding-top:45px;
-
     padding-bottom:60px;
 
     overflow-y:auto;
@@ -524,16 +516,25 @@ body{
    PAGE 5 — FOTO
 ===================================================== */
 
+#page5{
+    overflow:hidden;
+}
+
 #page5 .page-content{
+
     display:flex;
 
     flex-direction:column;
 
     align-items:center;
 
+    justify-content:center;
+
     width:100%;
 
     max-width:1000px;
+
+    min-height:100%;
 }
 
 
@@ -553,8 +554,11 @@ body{
 
     margin:8px auto 20px;
 
-    padding:10px 0 18px;
+    padding:15px 0 20px;
 
+    /*
+       Safari / iPhone
+    */
     -webkit-mask-image:
         linear-gradient(
             90deg,
@@ -589,25 +593,52 @@ body{
 
     width:max-content;
 
-    gap:18px;
+    gap:14px;
 
     /*
-       3 SET FOTO DIGABUNGKAN.
-       Jadi ketika set pertama keluar,
-       set berikutnya sudah langsung ada.
+       PENTING:
 
-       Gerak tetap pelan,
-       tetapi TIDAK ADA JEDA KOSONG.
+       Foto pertama langsung ada
+       di dalam layar.
+
+       Tidak menggunakan translate
+       awal negatif.
     */
 
-    animation:
-        photoWalk 30s linear infinite;
+    transform:
+        translate3d(0,0,0);
+
+    /*
+       Animasi dimatikan dulu.
+       JavaScript akan mengaktifkannya
+       ketika Page 5 dibuka.
+    */
+
+    animation:none;
 
     will-change:transform;
 
     backface-visibility:hidden;
 
     -webkit-backface-visibility:hidden;
+
+    transform-style:preserve-3d;
+
+    -webkit-transform-style:preserve-3d;
+}
+
+
+/*
+   Ketika Page 5 sudah dibuka
+*/
+
+#page5.active .photo-track.photos-ready{
+
+    animation:
+        photoWalk 28s
+        linear
+        infinite;
+
 }
 
 
@@ -618,6 +649,8 @@ body{
 .photo-card{
 
     flex:0 0 175px;
+
+    width:175px;
 
     height:245px;
 
@@ -635,30 +668,63 @@ body{
         6px solid
         rgba(255,255,255,.92);
 
-    transform:rotate(-1.5deg);
+    transform:
+        rotate(-1.5deg)
+        translateZ(0);
 
     transition:
         transform .3s ease;
 
     flex-shrink:0;
+
+    /*
+       Safari
+    */
+
+    -webkit-transform:
+        rotate(-1.5deg)
+        translateZ(0);
+
+    contain:layout paint;
 }
 
 .photo-card:nth-child(2),
 .photo-card:nth-child(6),
 .photo-card:nth-child(10){
-    transform:rotate(1.5deg);
+
+    transform:
+        rotate(1.5deg)
+        translateZ(0);
+
+    -webkit-transform:
+        rotate(1.5deg)
+        translateZ(0);
 }
 
 .photo-card:nth-child(3),
 .photo-card:nth-child(7),
 .photo-card:nth-child(11){
-    transform:rotate(-2deg);
+
+    transform:
+        rotate(-2deg)
+        translateZ(0);
+
+    -webkit-transform:
+        rotate(-2deg)
+        translateZ(0);
 }
 
 .photo-card:nth-child(4),
 .photo-card:nth-child(8),
 .photo-card:nth-child(12){
-    transform:rotate(1deg);
+
+    transform:
+        rotate(1deg)
+        translateZ(0);
+
+    -webkit-transform:
+        rotate(1deg)
+        translateZ(0);
 }
 
 
@@ -681,6 +747,33 @@ body{
     -webkit-user-select:none;
 
     -webkit-user-drag:none;
+
+    pointer-events:none;
+
+    /*
+       Safari rendering
+    */
+
+    opacity:1;
+
+    visibility:visible;
+
+    backface-visibility:hidden;
+
+    -webkit-backface-visibility:hidden;
+
+    transform:
+        translate3d(0,0,0);
+
+    -webkit-transform:
+        translate3d(0,0,0);
+
+    /*
+       Hindari browser melakukan
+       lazy loading.
+    */
+
+    content-visibility:visible;
 }
 
 
@@ -688,28 +781,40 @@ body{
    PHOTO ANIMATION
 ===================================================== */
 
+/*
+   ADA 3 SET FOTO:
+
+   SET 1 = 4 foto
+   SET 2 = 4 foto
+   SET 3 = 4 foto
+
+   Jadi animasi hanya bergerak
+   sepanjang 1 SET.
+
+   Setelah SET 1 selesai,
+   SET 2 identik dengan SET 1,
+   sehingga loop terlihat mulus.
+*/
+
 @keyframes photoWalk{
 
-    from{
+    0%{
+
         transform:
-            translateX(0);
+            translate3d(
+                0,
+                0,
+                0
+            );
     }
 
-    to{
-        /*
-           HANYA BERGESER SEPANJANG 1 SET FOTO.
-
-           Karena ada 3 set yang identik,
-           ketika set pertama selesai,
-           set kedua sudah tepat berada
-           di posisi awal.
-
-           Hasilnya looping terasa seamless.
-        */
+    100%{
 
         transform:
-            translateX(
-                calc(-33.333333% - 6px)
+            translate3d(
+                calc(-33.333333% - 5px),
+                0,
+                0
             );
     }
 
@@ -777,6 +882,9 @@ body{
     backdrop-filter:
         blur(8px);
 
+    -webkit-backdrop-filter:
+        blur(8px);
+
     opacity:0;
 
     visibility:hidden;
@@ -828,10 +936,20 @@ body{
 .modal-icon{
 
     width:145px;
-
     height:145px;
 
     object-fit:contain;
+
+    margin-bottom:10px;
+}
+
+.modal-title{
+
+    font-family:'DM Serif Display',serif;
+
+    font-size:30px;
+
+    color:#9c3042;
 
     margin-bottom:10px;
 }
@@ -890,11 +1008,9 @@ body{
     position:fixed;
 
     right:18px;
-
     top:18px;
 
     width:46px;
-
     height:46px;
 
     border:none;
@@ -909,7 +1025,6 @@ body{
     display:flex;
 
     align-items:center;
-
     justify-content:center;
 
     font-size:18px;
@@ -933,7 +1048,8 @@ body{
 .music-button.playing{
 
     animation:
-        musicPulse 1.2s ease-in-out infinite;
+        musicPulse 1.2s
+        ease-in-out infinite;
 }
 
 @keyframes musicPulse{
@@ -952,6 +1068,7 @@ body{
             0 8px 30px
             rgba(156,48,66,.35);
     }
+
 }
 
 
@@ -970,20 +1087,21 @@ body{
     opacity:.5;
 
     animation:
-        sparkleAnimation 2.5s ease-in-out infinite;
+        sparkleAnimation
+        2.5s
+        ease-in-out
+        infinite;
 }
 
 .sparkle.a{
 
     top:8%;
-
     left:12%;
 }
 
 .sparkle.b{
 
     top:15%;
-
     right:13%;
 
     animation-delay:.6s;
@@ -992,7 +1110,6 @@ body{
 .sparkle.c{
 
     bottom:13%;
-
     left:10%;
 
     animation-delay:1.1s;
@@ -1001,7 +1118,6 @@ body{
 .sparkle.d{
 
     bottom:10%;
-
     right:10%;
 
     animation-delay:1.6s;
@@ -1023,6 +1139,7 @@ body{
 
         transform:scale(1.2);
     }
+
 }
 
 
@@ -1043,7 +1160,9 @@ body{
     z-index:1500;
 
     animation:
-        heartRise linear forwards;
+        heartRise
+        linear
+        forwards;
 }
 
 @keyframes heartRise{
@@ -1094,7 +1213,6 @@ body{
     .page1-icon{
 
         width:180px;
-
         height:180px;
     }
 
@@ -1104,7 +1222,6 @@ body{
     .page2-icon{
 
         width:190px;
-
         height:190px;
     }
 
@@ -1137,7 +1254,6 @@ body{
     .envelope{
 
         width:87px;
-
         height:72px;
     }
 
@@ -1174,17 +1290,28 @@ body{
     #page5{
 
         padding-left:10px;
-
         padding-right:10px;
     }
 
+    #page5 .page-content{
+
+        justify-content:center;
+    }
+
     .photo-marquee{
+
+        width:100%;
 
         max-width:100%;
 
         margin-top:5px;
 
         margin-bottom:15px;
+
+        padding:
+            12px
+            0
+            18px;
 
         touch-action:pan-y;
 
@@ -1193,35 +1320,55 @@ body{
 
 
     /*
-       MOBILE:
-
-       30 detik untuk satu set.
-
-       Karena ada 3 set foto,
-       foto akan terus muncul
-       tanpa menunggu terlalu lama.
+       FOTO LANGSUNG TERLIHAT
     */
 
     .photo-track{
 
         gap:12px;
 
-        animation:
-            photoWalk 30s linear infinite;
+        animation:none;
+
+        transform:
+            translate3d(0,0,0);
+
+        -webkit-transform:
+            translate3d(0,0,0);
 
         will-change:transform;
-
-        backface-visibility:hidden;
-
-        -webkit-backface-visibility:hidden;
     }
 
 
-    /* FOTO MOBILE */
+    /*
+       Setelah semua foto siap,
+       animasi dijalankan.
+    */
+
+    #page5.active .photo-track.photos-ready{
+
+        animation:
+            photoWalk
+            24s
+            linear
+            infinite;
+
+        -webkit-animation:
+            photoWalk
+            24s
+            linear
+            infinite;
+    }
+
+
+    /*
+       FOTO PORTRAIT
+    */
 
     .photo-card{
 
         flex:0 0 138px;
+
+        width:138px;
 
         height:205px;
 
@@ -1238,11 +1385,17 @@ body{
 
         object-fit:cover;
 
-        user-select:none;
+        display:block;
 
-        -webkit-user-select:none;
+        opacity:1;
 
-        -webkit-user-drag:none;
+        visibility:visible;
+
+        transform:
+            translate3d(0,0,0);
+
+        -webkit-transform:
+            translate3d(0,0,0);
     }
 
 
@@ -1274,7 +1427,6 @@ body{
     .circle-button{
 
         width:62px;
-
         height:62px;
 
         font-size:30px;
@@ -1286,11 +1438,9 @@ body{
     .music-button{
 
         width:42px;
-
         height:42px;
 
         right:13px;
-
         top:13px;
     }
 
@@ -1307,7 +1457,6 @@ body{
     .modal-icon{
 
         width:125px;
-
         height:125px;
     }
 
@@ -1335,14 +1484,12 @@ body{
     .page1-icon{
 
         width:145px;
-
         height:145px;
     }
 
     .page2-icon{
 
         width:150px;
-
         height:150px;
     }
 
@@ -1362,13 +1509,15 @@ body{
     }
 
     /*
-       Tetap smooth pada HP
-       dengan layar pendek.
+       Jangan membuat foto terlalu lambat
+       pada layar pendek.
     */
 
-    .photo-track{
+    #page5.active .photo-track.photos-ready{
 
-        animation-duration:30s;
+        animation-duration:26s;
+
+        -webkit-animation-duration:26s;
     }
 
 }
@@ -1427,25 +1576,22 @@ body{
         <img
             src="icon1.webp"
             class="page1-icon"
-            alt="Cute icon">
+            alt="Cute icon"
+            loading="eager"
+            decoding="async">
 
 
         <h1 class="main-title">
-
             HEY HONEY...
-
         </h1>
 
 
         <p class="main-subtitle">
-
             CAN YOU GIVE ME A LITTLE MOMENT?
-
         </p>
 
 
         <div class="choice-buttons">
-
 
             <button
                 class="circle-button"
@@ -1463,7 +1609,6 @@ body{
                 ✓
 
             </button>
-
 
         </div>
 
@@ -1489,20 +1634,18 @@ body{
         <img
             src="icon2.webp"
             class="page2-icon"
-            alt="Cute sad icon">
+            alt="Cute sad icon"
+            loading="eager"
+            decoding="async">
 
 
         <h1 class="main-title">
-
             AW PLEASE?
-
         </h1>
 
 
         <p class="main-subtitle">
-
             I REALLY WANT TO SAY SOMETHING TO YOU...
-
         </p>
 
 
@@ -1534,16 +1677,12 @@ body{
 
 
         <h1 class="flowers-title">
-
             Flowers for you
-
         </h1>
 
 
         <p class="flowers-subtitle">
-
             A LITTLE SOMETHING FROM ME
-
         </p>
 
 
@@ -1553,15 +1692,18 @@ body{
             <img
                 src="icon3.webp"
                 class="flowers"
-                alt="Flowers">
+                alt="Flowers"
+                loading="eager"
+                decoding="async">
 
 
             <img
                 src="icon4.webp"
                 class="envelope"
                 id="envelope"
-                alt="Envelope">
-
+                alt="Envelope"
+                loading="eager"
+                decoding="async">
 
         </div>
 
@@ -1582,31 +1724,23 @@ body{
 
 
         <h1 class="letter-heading">
-
             I'm Really Sorry, My Love.
-
         </h1>
 
 
         <p>
-
             hallo dd yang lucuuu, maafin aku yaa soal kemarin pas call an, aku tau aku salah karena pas sodara kamu dateng aku malah langsung ngilang dari kamera dan lama ga balik, aku ngerti kalo kamu jadi kesel dan ngambek.
-
         </p>
 
 
         <p>
-
             aku bukan bermaksud untuk ngehindar dari kamu atau saudara kamu kok, aku cuman panik dan reflek langsung kabur, tapi aku sadar itu malah bikin kamu ga enak dan buat kamu ga mood sama aku, maafin aku yaa dd pliss, aku janji lain kali ga bakal kayak gitu lagii, jangan ngambek lama lamaa dong dd, aku ga enak kalau kamu marah and cuek sama aku gituu🫰🏻❤️
             i miss uu dd🫰🏻✨
-
         </p>
 
 
         <p>
-
             semogaa kamu maafin aku yaa
-
         </p>
 
 
@@ -1650,20 +1784,20 @@ body{
 
         <div class="photo-marquee">
 
+            <div class="photo-track" id="photoTrack">
 
-            <div class="photo-track">
 
-
-                <!-- =====================================
-                     SET FOTO 1
-                ====================================== -->
-
+                <!-- =================================================
+                     SET 1
+                ================================================= -->
 
                 <div class="photo-card">
 
                     <img
-                        src="foto1.jpg"
-                        alt="Foto 1">
+                        src="./foto1.jpg"
+                        alt="Foto 1"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1671,8 +1805,10 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto2.jpeg"
-                        alt="Foto 2">
+                        src="./foto2.jpeg"
+                        alt="Foto 2"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1680,8 +1816,10 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto3.jpeg"
-                        alt="Foto 3">
+                        src="./foto3.jpeg"
+                        alt="Foto 3"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1689,31 +1827,25 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto4.jpeg"
-                        alt="Foto 4">
+                        src="./foto4.jpeg"
+                        alt="Foto 4"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
 
-                <!-- =====================================
-                     SET FOTO 2
-                ====================================== -->
-
-
-                <div class="photo-card">
-
-                    <img
-                        src="foto1.jpg"
-                        alt="Foto 1">
-
-                </div>
-
+                <!-- =================================================
+                     SET 2
+                ================================================= -->
 
                 <div class="photo-card">
 
                     <img
-                        src="foto2.jpeg"
-                        alt="Foto 2">
+                        src="./foto1.jpg"
+                        alt="Foto 1"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1721,8 +1853,10 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto3.jpeg"
-                        alt="Foto 3">
+                        src="./foto2.jpeg"
+                        alt="Foto 2"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1730,22 +1864,10 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto4.jpeg"
-                        alt="Foto 4">
-
-                </div>
-
-
-                <!-- =====================================
-                     SET FOTO 3
-                ====================================== -->
-
-
-                <div class="photo-card">
-
-                    <img
-                        src="foto1.jpg"
-                        alt="Foto 1">
+                        src="./foto3.jpeg"
+                        alt="Foto 3"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1753,8 +1875,25 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto2.jpeg"
-                        alt="Foto 2">
+                        src="./foto4.jpeg"
+                        alt="Foto 4"
+                        loading="eager"
+                        decoding="async">
+
+                </div>
+
+
+                <!-- =================================================
+                     SET 3
+                ================================================= -->
+
+                <div class="photo-card">
+
+                    <img
+                        src="./foto1.jpg"
+                        alt="Foto 1"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1762,8 +1901,10 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto3.jpeg"
-                        alt="Foto 3">
+                        src="./foto2.jpeg"
+                        alt="Foto 2"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1771,8 +1912,21 @@ body{
                 <div class="photo-card">
 
                     <img
-                        src="foto4.jpeg"
-                        alt="Foto 4">
+                        src="./foto3.jpeg"
+                        alt="Foto 3"
+                        loading="eager"
+                        decoding="async">
+
+                </div>
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="./foto4.jpeg"
+                        alt="Foto 4"
+                        loading="eager"
+                        decoding="async">
 
                 </div>
 
@@ -1784,16 +1938,11 @@ body{
 
         <p class="photo-caption">
 
-
             <strong>
-
                 I'm sorry honey
-
             </strong>
 
-
             I'm sorry i was rude with you for several days and I was torturing you so hard 👉👈🥺
-
 
         </p>
 
@@ -1811,14 +1960,15 @@ body{
     class="modal"
     id="letterModal">
 
-
     <div class="modal-card">
 
 
         <img
             src="icon5.webp"
             class="modal-icon"
-            alt="Letter icon">
+            alt="Letter icon"
+            loading="eager"
+            decoding="async">
 
 
         <p class="modal-text">
@@ -1844,30 +1994,179 @@ body{
 
 <script>
 
-
 /* =====================================================
    ELEMENT
 ===================================================== */
 
 const music =
-    document.getElementById(
-        "backgroundMusic"
-    );
-
+    document.getElementById("backgroundMusic");
 
 const musicButton =
-    document.getElementById(
-        "musicButton"
-    );
-
+    document.getElementById("musicButton");
 
 const modal =
-    document.getElementById(
-        "letterModal"
-    );
+    document.getElementById("letterModal");
+
+const photoTrack =
+    document.getElementById("photoTrack");
+
+const page5 =
+    document.getElementById("page5");
 
 
 let musicStarted = false;
+
+
+/* =====================================================
+   PHOTO FILES
+===================================================== */
+
+/*
+   Foto dibuat preload dari awal.
+
+   Ini membantu Safari/iPhone supaya
+   foto sudah tersedia ketika Page 5 dibuka.
+*/
+
+const photoFiles = [
+
+    "./foto1.jpg",
+
+    "./foto2.jpeg",
+
+    "./foto3.jpeg",
+
+    "./foto4.jpeg"
+
+];
+
+
+/* =====================================================
+   PRELOAD FOTO
+===================================================== */
+
+function preloadPhotos(){
+
+    return Promise.all(
+
+        photoFiles.map(function(src){
+
+            return new Promise(function(resolve){
+
+                const img =
+                    new Image();
+
+                img.onload =
+                    function(){
+
+                        resolve(true);
+
+                    };
+
+                img.onerror =
+                    function(){
+
+                        /*
+                           Walaupun satu foto gagal,
+                           website tetap lanjut.
+                        */
+
+                        resolve(false);
+
+                    };
+
+                img.src = src;
+
+            });
+
+        })
+
+    );
+
+}
+
+
+/* =====================================================
+   SIAPKAN ANIMASI FOTO
+===================================================== */
+
+let photosReady = false;
+
+preloadPhotos()
+    .then(function(){
+
+        photosReady = true;
+
+        /*
+           Foto sudah dipastikan browser
+           sudah mencoba memuat semuanya.
+
+           Baru kemudian animasi disiapkan.
+        */
+
+        photoTrack.classList.add(
+            "photos-ready"
+        );
+
+    });
+
+
+/* =====================================================
+   PAGE 5 OBSERVER
+===================================================== */
+
+/*
+   Setiap Page 5 dibuka,
+   animasi dipastikan mulai dari
+   posisi awal.
+
+   Ini penting untuk Safari.
+*/
+
+function preparePage5(){
+
+    if(!photosReady){
+
+        /*
+           Kalau foto belum selesai preload,
+           jangan sembunyikan fotonya.
+
+           Tetap biarkan posisi awal
+           terlihat.
+        */
+
+        photoTrack.classList.remove(
+            "photos-ready"
+        );
+
+        return;
+    }
+
+
+    /*
+       Reset animasi.
+    */
+
+    photoTrack.classList.remove(
+        "photos-ready"
+    );
+
+
+    /*
+       Paksa browser melakukan reflow.
+
+       Ini membantu Safari me-reset
+       animation state.
+    */
+
+    void photoTrack.offsetWidth;
+
+
+    photoTrack.classList.add(
+        "photos-ready"
+    );
+
+}
 
 
 /* =====================================================
@@ -1885,27 +2184,26 @@ window.addEventListener(
             music.play();
 
 
-        if(
-            attempt !== undefined
-        ){
+        if(attempt !== undefined){
 
             attempt
-                .then(
-                    function(){
+                .then(function(){
 
-                        musicStarted = true;
+                    musicStarted = true;
 
-                        musicButton.classList.add(
-                            "playing"
-                        );
+                    musicButton.classList.add(
+                        "playing"
+                    );
 
-                    }
-                )
-                .catch(
-                    function(){
+                })
+                .catch(function(){
 
-                    }
-                );
+                    /*
+                       Safari dapat memblokir
+                       autoplay sebelum interaksi.
+                    */
+
+                });
 
         }
 
@@ -1922,7 +2220,6 @@ function startMusic(){
     if(musicStarted){
 
         return;
-
     }
 
 
@@ -1930,22 +2227,16 @@ function startMusic(){
 
 
     music.play()
+        .then(function(){
 
-        .then(
-            function(){
+            musicStarted = true;
 
-                musicStarted = true;
+            musicButton.classList.add(
+                "playing"
+            );
 
-                musicButton.classList.add(
-                    "playing"
-                );
-
-            }
-        )
-
-        .catch(
-            function(){}
-        );
+        })
+        .catch(function(){});
 
 }
 
@@ -1958,9 +2249,7 @@ musicButton.addEventListener(
     "click",
     function(){
 
-        if(
-            music.paused
-        ){
+        if(music.paused){
 
             music.play();
 
@@ -1971,7 +2260,6 @@ musicButton.addEventListener(
             musicStarted = true;
 
         }
-
         else{
 
             music.pause();
@@ -1997,15 +2285,13 @@ function goToPage(number){
 
     document
         .querySelectorAll(".page")
-        .forEach(
-            function(page){
+        .forEach(function(page){
 
-                page.classList.remove(
-                    "active"
-                );
+            page.classList.remove(
+                "active"
+            );
 
-            }
-        );
+        });
 
 
     const target =
@@ -2021,6 +2307,18 @@ function goToPage(number){
         );
 
         target.scrollTop = 0;
+
+
+        /*
+           Kalau masuk Page 5,
+           langsung siapkan foto.
+        */
+
+        if(number === 5){
+
+            preparePage5();
+
+        }
 
     }
 
@@ -2109,6 +2407,7 @@ document
 
 /* =====================================================
    OPEN LETTER
+   MODAL → PAGE 5
 ===================================================== */
 
 document
@@ -2148,9 +2447,7 @@ modal.addEventListener(
     "click",
     function(event){
 
-        if(
-            event.target === modal
-        ){
+        if(event.target === modal){
 
             modal.classList.remove(
                 "show"
@@ -2163,16 +2460,14 @@ modal.addEventListener(
 
 
 /* =====================================================
-   ESC
+   KEYBOARD ESC
 ===================================================== */
 
 document.addEventListener(
     "keydown",
     function(event){
 
-        if(
-            event.key === "Escape"
-        ){
+        if(event.key === "Escape"){
 
             modal.classList.remove(
                 "show"
@@ -2303,6 +2598,53 @@ document.addEventListener(
     }
 );
 
+
+/* =====================================================
+   SAFARI / IPHONE FIX
+===================================================== */
+
+/*
+   Ketika halaman kembali aktif setelah
+   Safari melakukan background/foreground,
+   pastikan Page 5 tidak kehilangan
+   rendering fotonya.
+*/
+
+document.addEventListener(
+    "visibilitychange",
+    function(){
+
+        if(
+            !document.hidden &&
+            page5.classList.contains("active")
+        ){
+
+            preparePage5();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   PAGE 5 INITIAL CHECK
+===================================================== */
+
+window.addEventListener(
+    "pageshow",
+    function(){
+
+        if(
+            page5.classList.contains("active")
+        ){
+
+            preparePage5();
+
+        }
+
+    }
+);
 
 </script>
 
