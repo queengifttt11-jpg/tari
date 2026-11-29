@@ -199,30 +199,19 @@ body{
 }
 
 .main-title{
-
     font-family:'DM Serif Display',serif;
-
     color:#9c3042;
-
     font-size:43px;
-
     line-height:1.1;
-
     margin-bottom:9px;
 }
 
 .main-subtitle{
-
     color:#a56770;
-
     font-size:11px;
-
     font-weight:600;
-
     letter-spacing:.8px;
-
     text-transform:uppercase;
-
     margin-bottom:26px;
 }
 
@@ -232,17 +221,13 @@ body{
 ===================================================== */
 
 .choice-buttons{
-
     display:flex;
-
     justify-content:center;
     align-items:center;
-
     gap:18px;
 }
 
 .circle-button{
-
     width:68px;
     height:68px;
 
@@ -254,11 +239,9 @@ body{
     color:white;
 
     font-size:34px;
-
     font-weight:500;
 
     display:flex;
-
     justify-content:center;
     align-items:center;
 
@@ -274,7 +257,6 @@ body{
 }
 
 .circle-button:hover{
-
     transform:
         translateY(-5px)
         scale(1.06);
@@ -294,23 +276,18 @@ body{
 ===================================================== */
 
 #page2 .page-content{
-
     display:flex;
-
     flex-direction:column;
-
     align-items:center;
 }
 
 .page2-icon{
-
     width:235px;
     height:225px;
 
     max-width:70vw;
 
     object-fit:contain;
-
     margin-bottom:15px;
 
     animation:
@@ -321,14 +298,12 @@ body{
 
     0%,
     100%{
-
         transform:
             translateY(0)
             rotate(-1deg);
     }
 
     50%{
-
         transform:
             translateY(-7px)
             rotate(1deg);
@@ -342,54 +317,36 @@ body{
 ===================================================== */
 
 .flowers-title{
-
     font-family:'Sacramento',cursive;
-
     color:#9c3042;
-
     font-size:65px;
-
     line-height:1;
-
     margin-bottom:5px;
 }
 
 .flowers-subtitle{
-
     color:#a56770;
-
     font-size:11px;
-
     font-weight:600;
-
     letter-spacing:.7px;
-
     text-transform:uppercase;
-
     margin-bottom:20px;
 }
 
 .flower-container{
-
     position:relative;
-
     width:350px;
-
     max-width:92vw;
-
     margin:auto;
 }
 
 .flowers{
-
     display:block;
 
     width:100%;
-
     height:390px;
 
     object-fit:contain;
-
     cursor:pointer;
 
     transition:
@@ -398,7 +355,6 @@ body{
 }
 
 .flowers:hover{
-
     transform:scale(1.04);
 
     filter:
@@ -409,18 +365,15 @@ body{
 }
 
 .envelope{
-
     position:absolute;
 
     right:-3px;
-
     bottom:10px;
 
     width:110px;
     height:90px;
 
     object-fit:contain;
-
     cursor:pointer;
 
     animation:
@@ -431,7 +384,6 @@ body{
 }
 
 .envelope:hover{
-
     transform:
         scale(1.12)
         rotate(4deg);
@@ -441,14 +393,12 @@ body{
 
     0%,
     100%{
-
         transform:
             translateY(0)
             rotate(0deg);
     }
 
     50%{
-
         transform:
             translateY(-7px)
             rotate(2deg);
@@ -459,11 +409,9 @@ body{
 
 /* =====================================================
    PAGE 4 — SURAT
-   TETAP ADA, TAPI TIDAK DIBUKA DARI MODAL
 ===================================================== */
 
 #page4{
-
     align-items:flex-start;
 
     padding-top:45px;
@@ -473,7 +421,6 @@ body{
 }
 
 .letter{
-
     width:min(820px,100%);
 
     margin:auto;
@@ -487,7 +434,6 @@ body{
 }
 
 .letter-heading{
-
     text-align:center;
 
     font-family:'Sacramento',cursive;
@@ -502,7 +448,6 @@ body{
 }
 
 .letter p{
-
     color:#80535b;
 
     font-size:16px;
@@ -515,7 +460,6 @@ body{
 }
 
 .signature{
-
     text-align:center !important;
 
     font-family:'Sacramento',cursive;
@@ -529,11 +473,10 @@ body{
 
 
 /* =====================================================
-   PAGE 5 — 4 FOTO PORTRAIT
+   PAGE 5 — FOTO PORTRAIT
 ===================================================== */
 
 #page5 .page-content{
-
     display:flex;
 
     flex-direction:column;
@@ -545,8 +488,12 @@ body{
     max-width:1000px;
 }
 
-.photo-marquee{
 
+/* =====================================================
+   PHOTO MARQUEE
+===================================================== */
+
+.photo-marquee{
     position:relative;
 
     width:100%;
@@ -576,22 +523,55 @@ body{
             #000 93%,
             transparent 100%
         );
+
+    /*
+       Membuat area foto tetap nyaman
+       untuk perangkat touchscreen.
+    */
+    touch-action:pan-y;
+
+    -webkit-overflow-scrolling:touch;
 }
 
-.photo-track{
 
+/* =====================================================
+   PHOTO TRACK
+===================================================== */
+
+.photo-track{
     display:flex;
 
     width:max-content;
 
     gap:18px;
 
+    /*
+       SEBELUMNYA 18s
+       SEKARANG 42s
+
+       Semakin besar angkanya,
+       semakin lambat gerak fotonya.
+    */
     animation:
-        photoWalk 18s linear infinite;
+        photoWalk 42s linear infinite;
+
+    /*
+       Optimasi supaya animasi lebih halus
+       di HP maupun desktop.
+    */
+    will-change:transform;
+
+    backface-visibility:hidden;
+
+    -webkit-backface-visibility:hidden;
 }
 
-.photo-card{
 
+/* =====================================================
+   PHOTO CARD
+===================================================== */
+
+.photo-card{
     flex:0 0 175px;
 
     height:245px;
@@ -614,28 +594,31 @@ body{
 
     transition:
         transform .3s ease;
+
+    flex-shrink:0;
 }
 
 .photo-card:nth-child(2),
 .photo-card:nth-child(6){
-
     transform:rotate(1.5deg);
 }
 
 .photo-card:nth-child(3),
 .photo-card:nth-child(7){
-
     transform:rotate(-2deg);
 }
 
 .photo-card:nth-child(4),
 .photo-card:nth-child(8){
-
     transform:rotate(1deg);
 }
 
-.photo-card img{
 
+/* =====================================================
+   PHOTO IMAGE
+===================================================== */
+
+.photo-card img{
     display:block;
 
     width:100%;
@@ -643,27 +626,45 @@ body{
     height:100%;
 
     object-fit:cover;
+
+    /*
+       Mencegah foto terseret/terseleksi
+       ketika disentuh di mobile.
+    */
+    user-select:none;
+
+    -webkit-user-select:none;
+
+    -webkit-user-drag:none;
 }
+
+
+/* =====================================================
+   PHOTO ANIMATION
+===================================================== */
 
 @keyframes photoWalk{
 
     from{
-
         transform:
             translateX(0);
     }
 
     to{
-
         transform:
             translateX(
                 calc(-50% - 9px)
             );
     }
+
 }
 
-.photo-caption{
 
+/* =====================================================
+   PHOTO CAPTION
+===================================================== */
+
+.photo-caption{
     color:#80535b;
 
     font-size:14px;
@@ -678,7 +679,6 @@ body{
 }
 
 .photo-caption strong{
-
     display:block;
 
     font-family:
@@ -700,7 +700,6 @@ body{
 ===================================================== */
 
 .modal{
-
     position:fixed;
 
     inset:0;
@@ -728,14 +727,12 @@ body{
 }
 
 .modal.show{
-
     opacity:1;
 
     visibility:visible;
 }
 
 .modal-card{
-
     width:min(500px,100%);
 
     padding:
@@ -760,14 +757,12 @@ body{
 }
 
 .modal.show .modal-card{
-
     transform:
         scale(1)
         translateY(0);
 }
 
 .modal-icon{
-
     width:145px;
     height:145px;
 
@@ -777,7 +772,6 @@ body{
 }
 
 .modal-title{
-
     font-family:'DM Serif Display',serif;
 
     font-size:30px;
@@ -788,7 +782,6 @@ body{
 }
 
 .modal-text{
-
     color:#80535b;
 
     font-size:14px;
@@ -799,7 +792,6 @@ body{
 }
 
 .modal-button{
-
     border:none;
 
     padding:
@@ -822,7 +814,6 @@ body{
 }
 
 .modal-button:hover{
-
     transform:
         translateY(-3px);
 
@@ -837,7 +828,6 @@ body{
 ===================================================== */
 
 .music-button{
-
     position:fixed;
 
     right:18px;
@@ -874,12 +864,10 @@ body{
 }
 
 .music-button:hover{
-
     transform:scale(1.08);
 }
 
 .music-button.playing{
-
     animation:
         musicPulse 1.2s ease-in-out infinite;
 }
@@ -888,14 +876,12 @@ body{
 
     0%,
     100%{
-
         box-shadow:
             0 8px 25px
             rgba(70,20,30,.13);
     }
 
     50%{
-
         box-shadow:
             0 8px 30px
             rgba(156,48,66,.35);
@@ -908,7 +894,6 @@ body{
 ===================================================== */
 
 .sparkle{
-
     position:absolute;
 
     color:#c66a76;
@@ -922,13 +907,11 @@ body{
 }
 
 .sparkle.a{
-
     top:8%;
     left:12%;
 }
 
 .sparkle.b{
-
     top:15%;
     right:13%;
 
@@ -936,7 +919,6 @@ body{
 }
 
 .sparkle.c{
-
     bottom:13%;
     left:10%;
 
@@ -944,7 +926,6 @@ body{
 }
 
 .sparkle.d{
-
     bottom:10%;
     right:10%;
 
@@ -955,14 +936,12 @@ body{
 
     0%,
     100%{
-
         opacity:.2;
 
         transform:scale(.75);
     }
 
     50%{
-
         opacity:.8;
 
         transform:scale(1.2);
@@ -975,7 +954,6 @@ body{
 ===================================================== */
 
 .heart{
-
     position:fixed;
 
     bottom:-30px;
@@ -993,7 +971,6 @@ body{
 @keyframes heartRise{
 
     0%{
-
         opacity:0;
 
         transform:
@@ -1003,12 +980,10 @@ body{
     }
 
     15%{
-
         opacity:.75;
     }
 
     100%{
-
         opacity:0;
 
         transform:
@@ -1026,52 +1001,58 @@ body{
 @media(max-width:600px){
 
     .page{
-
         padding:
             25px
             18px;
     }
 
-    .page1-icon{
 
+    /* PAGE 1 */
+
+    .page1-icon{
         width:180px;
         height:180px;
     }
 
-    .page2-icon{
 
+    /* PAGE 2 */
+
+    .page2-icon{
         width:190px;
         height:190px;
     }
 
-    .main-title{
 
+    /* TITLE */
+
+    .main-title{
         font-size:35px;
     }
 
     .flowers-title{
-
         font-size:51px;
     }
 
-    .flower-container{
 
+    /* FLOWERS */
+
+    .flower-container{
         width:285px;
     }
 
     .flowers{
-
         height:340px;
     }
 
     .envelope{
-
         width:87px;
         height:72px;
     }
 
-    .letter{
 
+    /* LETTER */
+
+    .letter{
         padding:
             10px
             5px
@@ -1079,12 +1060,10 @@ body{
     }
 
     .letter-heading{
-
         font-size:48px;
     }
 
     .letter p{
-
         font-size:14px;
 
         line-height:1.85;
@@ -1093,43 +1072,75 @@ body{
     }
 
 
-    /* PAGE 5 MOBILE */
+    /* =================================================
+       PAGE 5 MOBILE
+    ================================================= */
 
     #page5{
-
         padding-left:10px;
         padding-right:10px;
     }
 
     .photo-marquee{
-
         max-width:100%;
 
         margin-top:5px;
 
         margin-bottom:15px;
+
+        touch-action:pan-y;
+
+        -webkit-overflow-scrolling:touch;
     }
+
+
+    /*
+       FOTO DI HP BERGERAK LEBIH LAMBAT
+    */
 
     .photo-track{
-
         gap:12px;
 
-        animation-duration:15s;
+        animation-duration:52s;
+
+        will-change:transform;
+
+        backface-visibility:hidden;
+
+        -webkit-backface-visibility:hidden;
     }
 
+
+    /*
+       FOTO HP SEDIKIT LEBIH BESAR
+       agar tetap nyaman dilihat
+    */
+
     .photo-card{
+        flex:0 0 138px;
 
-        flex:0 0 125px;
-
-        height:190px;
+        height:205px;
 
         border-radius:19px;
 
         border-width:5px;
     }
 
-    .photo-caption{
+    .photo-card img{
+        width:100%;
 
+        height:100%;
+
+        object-fit:cover;
+
+        user-select:none;
+
+        -webkit-user-select:none;
+
+        -webkit-user-drag:none;
+    }
+
+    .photo-caption{
         font-size:13px;
 
         line-height:1.7;
@@ -1142,22 +1153,25 @@ body{
     }
 
     .photo-caption strong{
-
         font-size:29px;
 
         margin-bottom:5px;
     }
 
-    .circle-button{
 
+    /* BUTTON */
+
+    .circle-button{
         width:62px;
         height:62px;
 
         font-size:30px;
     }
 
-    .music-button{
 
+    /* MUSIC */
+
+    .music-button{
         width:42px;
         height:42px;
 
@@ -1165,25 +1179,24 @@ body{
         top:13px;
     }
 
-    /* MODAL MOBILE */
+
+    /* MODAL */
 
     .modal-card{
-
         padding:
             28px
             20px;
     }
 
     .modal-icon{
-
         width:125px;
         height:125px;
     }
 
     .modal-text{
-
         font-size:13px;
     }
+
 }
 
 
@@ -1194,38 +1207,42 @@ body{
 @media(max-height:650px){
 
     .page{
-
         align-items:flex-start;
 
         padding-top:18px;
     }
 
     .page1-icon{
-
         width:145px;
         height:145px;
     }
 
     .page2-icon{
-
         width:150px;
         height:150px;
     }
 
     .flowers{
-
         height:275px;
     }
 
     .flowers-title{
-
         font-size:45px;
     }
 
     .photo-card{
-
         height:185px;
     }
+
+    /*
+       HP dengan layar pendek dibuat
+       sedikit lebih lambat lagi.
+    */
+
+    .photo-track{
+        animation-duration:58s;
+    }
+
 }
 
 </style>
@@ -1286,7 +1303,7 @@ body{
 
 
         <h1 class="main-title">
-            HEY BABY...
+            HEY HONEY...
         </h1>
 
 
@@ -1412,7 +1429,6 @@ body{
 
 <!-- =====================================================
      PAGE 4 — SURAT
-     TETAP ADA
 ===================================================== -->
 
 <section
@@ -1431,10 +1447,12 @@ body{
             hallo dd yang lucuuu, maafin aku yaa soal kemarin pas call an, aku tau aku salah karena pas sodara kamu dateng aku malah langsung ngilang dari kamera dan lama ga balik, aku ngerti kalo kamu jadi kesel dan ngambek.
         </p>
 
+
         <p>
             aku bukan bermaksud untuk ngehindar dari kamu atau saudara kamu kok, aku cuman panik dan reflek langsung kabur, tapi aku sadar itu malah bikin kamu ga enak dan buat kamu ga mood sama aku, maafin aku yaa dd pliss, aku janji lain kali ga bakal kayak gitu lagii, jangan ngambek lama lamaa dong dd, aku ga enak kalau kamu marah and cuek sama aku gituu🫰🏻❤️
             i miss uu dd🫰🏻✨
         </p>
+
 
         <p>
             semogaa kamu maafin aku yaa
@@ -1459,13 +1477,14 @@ body{
 
         </p>
 
+
     </div>
 
 </section>
 
 
 <!-- =====================================================
-     PAGE 5 — 4 FOTO PORTRAIT
+     PAGE 5 — FOTO
 ===================================================== -->
 
 <section
@@ -1483,43 +1502,7 @@ body{
             <div class="photo-track">
 
 
-                <div class="photo-card">
-
-                    <img
-                        src="foto1.jpg"
-                        alt="Foto 1">
-
-                </div>
-
-
-                <div class="photo-card">
-
-                    <img
-                        src="foto2.jpeg"
-                        alt="Foto 2">
-
-                </div>
-
-
-                <div class="photo-card">
-
-                    <img
-                        src="foto3.jpeg"
-                        alt="Foto 3">
-
-                </div>
-
-
-                <div class="photo-card">
-
-                    <img
-                        src="foto4.jpeg"
-                        alt="Foto 4">
-
-                </div>
-
-
-                <!-- DUPLIKAT -->
+                <!-- FOTO 1 -->
 
                 <div class="photo-card">
 
@@ -1530,6 +1513,8 @@ body{
                 </div>
 
 
+                <!-- FOTO 2 -->
+
                 <div class="photo-card">
 
                     <img
@@ -1538,6 +1523,8 @@ body{
 
                 </div>
 
+
+                <!-- FOTO 3 -->
 
                 <div class="photo-card">
 
@@ -1548,6 +1535,8 @@ body{
                 </div>
 
 
+                <!-- FOTO 4 -->
+
                 <div class="photo-card">
 
                     <img
@@ -1555,6 +1544,51 @@ body{
                         alt="Foto 4">
 
                 </div>
+
+
+                <!-- DUPLIKAT FOTO 1 -->
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto1.jpg"
+                        alt="Foto 1">
+
+                </div>
+
+
+                <!-- DUPLIKAT FOTO 2 -->
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto2.jpeg"
+                        alt="Foto 2">
+
+                </div>
+
+
+                <!-- DUPLIKAT FOTO 3 -->
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto3.jpeg"
+                        alt="Foto 3">
+
+                </div>
+
+
+                <!-- DUPLIKAT FOTO 4 -->
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto4.jpeg"
+                        alt="Foto 4">
+
+                </div>
+
 
             </div>
 
@@ -1564,12 +1598,13 @@ body{
         <p class="photo-caption">
 
             <strong>
-                 I'm sorry baby
+                I'm sorry honey
             </strong>
 
             I'm sorry i was rude with you for several days and I was torturing you so hard 👉👈🥺
 
         </p>
+
 
     </div>
 
@@ -1578,7 +1613,6 @@ body{
 
 <!-- =====================================================
      MODAL AMPLOP
-     TETAP ADA
 ===================================================== -->
 
 <div
@@ -1609,12 +1643,14 @@ body{
 
         </button>
 
+
     </div>
 
 </div>
 
 
 <script>
+
 
 /* =====================================================
    ELEMENT
@@ -1661,6 +1697,13 @@ window.addEventListener(
                 })
                 .catch(function(){
 
+                    /*
+                       Browser mobile tertentu
+                       memblokir autoplay.
+                       Musik akan aktif ketika
+                       user melakukan interaksi.
+                    */
+
                 });
 
         }
@@ -1676,9 +1719,7 @@ window.addEventListener(
 function startMusic(){
 
     if(musicStarted){
-
         return;
-
     }
 
 
@@ -1865,6 +1906,7 @@ document
 
             startMusic();
 
+
             modal.classList.remove(
                 "show"
             );
@@ -1875,7 +1917,6 @@ document
 
                     /*
                        LANGSUNG KE PAGE 5 FOTO
-                       BUKAN PAGE 4 SURAT
                     */
 
                     goToPage(5);
@@ -2048,6 +2089,7 @@ document.addEventListener(
         passive:true
     }
 );
+
 
 </script>
 
