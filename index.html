@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f8">
+
+<title>apologize.letter</title>
+
+<style>
+
+/* =====================================================
+   FONT
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700&family=Sacramento&display=swap');
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#fff8f8;
+    color:#7f3442;
+    overflow:hidden;
+}
+
+
+/* =====================================================
+   WEBSITE
+===================================================== */
+
+.website{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px 20px;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:
+        translateX(50px)
+        scale(.97);
+
+    transition:
+        opacity .65s ease,
+        transform .65s ease,
+        visibility .65s ease;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    scrollbar-width:none;
+}
+
+.page::-webkit-scrollbar{
+    display:none;
+}
+
+.page.active{
+    opacity:1;
+    visibility:visible;
+
+    transform:
+        translateX(0)
+        scale(1);
+}
+
+
+/* =====================================================
+   PAPER BACKGROUND
+===================================================== */
+
+.page::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(180,100,110,.055) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle at 75% 70%,
+            rgba(180,100,110,.045) 0 1px,
+            transparent 2px
+        ),
+        #fff8f8;
+
+    background-size:
+        32px 32px,
+        42px 42px,
+        auto;
+
+    z-index:-2;
+}
+
+.page::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            100deg,
+            transparent 0%,
+            rgba(255,255,255,.45) 50%,
+            transparent 100%
+        );
+
+    pointer-events:none;
+    z-index:-1;
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.page-content{
+    position:relative;
+    width:min(650px,100%);
+    text-align:center;
+}
+
+
+/* =====================================================
+   PAGE 1
+===================================================== */
+
+#page1 .page-content{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.page1-icon{
+    width:230px;
+    height:230px;
+
+    max-width:68vw;
+
+    object-fit:contain;
+    margin-bottom:15px;
+
+    animation:
+        cuteFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes cuteFloat{
+
+    0%,
+    100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+.main-title{
+
+    font-family:'DM Serif Display',serif;
+
+    color:#9c3042;
+
+    font-size:43px;
+
+    line-height:1.1;
+
+    margin-bottom:9px;
+}
+
+.main-subtitle{
+
+    color:#a56770;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:.8px;
+
+    text-transform:uppercase;
+
+    margin-bottom:26px;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.choice-buttons{
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:18px;
+}
+
+.circle-button{
+
+    width:68px;
+    height:68px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#b93850;
+
+    color:white;
+
+    font-size:34px;
+
+    font-weight:500;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 12px 25px
+        rgba(145,35,55,.18);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.circle-button:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.06);
+
+    box-shadow:
+        0 17px 30px
+        rgba(145,35,55,.25);
+}
+
+.circle-button:active{
+    transform:scale(.91);
+}
+
+
+/* =====================================================
+   PAGE 2
+===================================================== */
+
+#page2 .page-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+}
+
+.page2-icon{
+
+    width:235px;
+    height:225px;
+
+    max-width:70vw;
+
+    object-fit:contain;
+
+    margin-bottom:15px;
+
+    animation:
+        sadFloat 3s ease-in-out infinite;
+}
+
+@keyframes sadFloat{
+
+    0%,
+    100%{
+
+        transform:
+            translateY(0)
+            rotate(-1deg);
+    }
+
+    50%{
+
+        transform:
+            translateY(-7px)
+            rotate(1deg);
+    }
+
+}
+
+
+/* =====================================================
+   PAGE 3
+===================================================== */
+
+.flowers-title{
+
+    font-family:'Sacramento',cursive;
+
+    color:#9c3042;
+
+    font-size:65px;
+
+    line-height:1;
+
+    margin-bottom:5px;
+}
+
+.flowers-subtitle{
+
+    color:#a56770;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:.7px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+}
+
+.flower-container{
+
+    position:relative;
+
+    width:350px;
+
+    max-width:92vw;
+
+    margin:auto;
+}
+
+.flowers{
+
+    display:block;
+
+    width:100%;
+
+    height:390px;
+
+    object-fit:contain;
+
+    cursor:pointer;
+
+    transition:
+        transform .4s ease,
+        filter .4s ease;
+}
+
+.flowers:hover{
+
+    transform:scale(1.04);
+
+    filter:
+        drop-shadow(
+            0 18px 22px
+            rgba(150,40,60,.13)
+        );
+}
+
+.envelope{
+
+    position:absolute;
+
+    right:-3px;
+
+    bottom:10px;
+
+    width:110px;
+    height:90px;
+
+    object-fit:contain;
+
+    cursor:pointer;
+
+    animation:
+        envelopeMove 2.5s ease-in-out infinite;
+
+    transition:
+        transform .3s ease;
+}
+
+.envelope:hover{
+
+    transform:
+        scale(1.12)
+        rotate(4deg);
+}
+
+@keyframes envelopeMove{
+
+    0%,
+    100%{
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50%{
+
+        transform:
+            translateY(-7px)
+            rotate(2deg);
+    }
+
+}
+
+
+/* =====================================================
+   PAGE 4 — SURAT
+   TETAP ADA, TAPI TIDAK DIBUKA DARI MODAL
+===================================================== */
+
+#page4{
+
+    align-items:flex-start;
+
+    padding-top:45px;
+    padding-bottom:60px;
+
+    overflow-y:auto;
+}
+
+.letter{
+
+    width:min(820px,100%);
+
+    margin:auto;
+
+    padding:
+        20px
+        20px
+        70px;
+
+    text-align:left;
+}
+
+.letter-heading{
+
+    text-align:center;
+
+    font-family:'Sacramento',cursive;
+
+    color:#9c3042;
+
+    font-size:64px;
+
+    line-height:1.1;
+
+    margin-bottom:30px;
+}
+
+.letter p{
+
+    color:#80535b;
+
+    font-size:16px;
+
+    line-height:1.95;
+
+    text-align:justify;
+
+    margin-bottom:25px;
+}
+
+.signature{
+
+    text-align:center !important;
+
+    font-family:'Sacramento',cursive;
+
+    font-size:35px !important;
+
+    color:#9c3042 !important;
+
+    margin-top:35px;
+}
+
+
+/* =====================================================
+   PAGE 5 — 4 FOTO PORTRAIT
+===================================================== */
+
+#page5 .page-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    width:100%;
+
+    max-width:1000px;
+}
+
+.photo-marquee{
+
+    position:relative;
+
+    width:100%;
+
+    max-width:900px;
+
+    overflow:hidden;
+
+    margin:8px auto 20px;
+
+    padding:10px 0 18px;
+
+    -webkit-mask-image:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            #000 7%,
+            #000 93%,
+            transparent 100%
+        );
+
+    mask-image:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            #000 7%,
+            #000 93%,
+            transparent 100%
+        );
+}
+
+.photo-track{
+
+    display:flex;
+
+    width:max-content;
+
+    gap:18px;
+
+    animation:
+        photoWalk 18s linear infinite;
+}
+
+.photo-card{
+
+    flex:0 0 175px;
+
+    height:245px;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    background:#fffafa;
+
+    box-shadow:
+        0 14px 30px
+        rgba(120,45,60,.16);
+
+    border:
+        6px solid
+        rgba(255,255,255,.92);
+
+    transform:rotate(-1.5deg);
+
+    transition:
+        transform .3s ease;
+}
+
+.photo-card:nth-child(2),
+.photo-card:nth-child(6){
+
+    transform:rotate(1.5deg);
+}
+
+.photo-card:nth-child(3),
+.photo-card:nth-child(7){
+
+    transform:rotate(-2deg);
+}
+
+.photo-card:nth-child(4),
+.photo-card:nth-child(8){
+
+    transform:rotate(1deg);
+}
+
+.photo-card img{
+
+    display:block;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+}
+
+@keyframes photoWalk{
+
+    from{
+
+        transform:
+            translateX(0);
+    }
+
+    to{
+
+        transform:
+            translateX(
+                calc(-50% - 9px)
+            );
+    }
+}
+
+.photo-caption{
+
+    color:#80535b;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    max-width:520px;
+
+    margin:0 auto;
+
+    text-align:center;
+}
+
+.photo-caption strong{
+
+    display:block;
+
+    font-family:
+        'Sacramento',
+        cursive;
+
+    color:#9c3042;
+
+    font-size:32px;
+
+    line-height:1.2;
+
+    margin-bottom:7px;
+}
+
+
+/* =====================================================
+   MODAL AMPLOP
+===================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+        rgba(75,20,30,.38);
+
+    backdrop-filter:
+        blur(8px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.4s ease;
+
+    z-index:1000;
+}
+
+.modal.show{
+
+    opacity:1;
+
+    visibility:visible;
+}
+
+.modal-card{
+
+    width:min(500px,100%);
+
+    padding:
+        35px
+        28px;
+
+    border-radius:28px;
+
+    background:#fffafa;
+
+    text-align:center;
+
+    box-shadow:
+        0 30px 80px
+        rgba(65,20,30,.25);
+
+    transform:
+        scale(.78)
+        translateY(20px);
+
+    transition:.45s ease;
+}
+
+.modal.show .modal-card{
+
+    transform:
+        scale(1)
+        translateY(0);
+}
+
+.modal-icon{
+
+    width:145px;
+    height:145px;
+
+    object-fit:contain;
+
+    margin-bottom:10px;
+}
+
+.modal-title{
+
+    font-family:'DM Serif Display',serif;
+
+    font-size:30px;
+
+    color:#9c3042;
+
+    margin-bottom:10px;
+}
+
+.modal-text{
+
+    color:#80535b;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    margin-bottom:23px;
+}
+
+.modal-button{
+
+    border:none;
+
+    padding:
+        12px
+        27px;
+
+    border-radius:30px;
+
+    background:#b93850;
+
+    color:white;
+
+    font-family:'Poppins',sans-serif;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+.modal-button:hover{
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 20px
+        rgba(145,35,55,.2);
+}
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+.music-button{
+
+    position:fixed;
+
+    right:18px;
+    top:18px;
+
+    width:46px;
+    height:46px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.9);
+
+    color:#9c3042;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    z-index:2000;
+
+    box-shadow:
+        0 8px 25px
+        rgba(70,20,30,.13);
+
+    transition:.25s ease;
+}
+
+.music-button:hover{
+
+    transform:scale(1.08);
+}
+
+.music-button.playing{
+
+    animation:
+        musicPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes musicPulse{
+
+    0%,
+    100%{
+
+        box-shadow:
+            0 8px 25px
+            rgba(70,20,30,.13);
+    }
+
+    50%{
+
+        box-shadow:
+            0 8px 30px
+            rgba(156,48,66,.35);
+    }
+}
+
+
+/* =====================================================
+   SPARKLES
+===================================================== */
+
+.sparkle{
+
+    position:absolute;
+
+    color:#c66a76;
+
+    font-size:16px;
+
+    opacity:.5;
+
+    animation:
+        sparkleAnimation 2.5s ease-in-out infinite;
+}
+
+.sparkle.a{
+
+    top:8%;
+    left:12%;
+}
+
+.sparkle.b{
+
+    top:15%;
+    right:13%;
+
+    animation-delay:.6s;
+}
+
+.sparkle.c{
+
+    bottom:13%;
+    left:10%;
+
+    animation-delay:1.1s;
+}
+
+.sparkle.d{
+
+    bottom:10%;
+    right:10%;
+
+    animation-delay:1.6s;
+}
+
+@keyframes sparkleAnimation{
+
+    0%,
+    100%{
+
+        opacity:.2;
+
+        transform:scale(.75);
+    }
+
+    50%{
+
+        opacity:.8;
+
+        transform:scale(1.2);
+    }
+}
+
+
+/* =====================================================
+   FLOATING HEARTS
+===================================================== */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    color:#bd3b51;
+
+    pointer-events:none;
+
+    z-index:1500;
+
+    animation:
+        heartRise linear forwards;
+}
+
+@keyframes heartRise{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            translateY(0)
+            rotate(0)
+            scale(.7);
+    }
+
+    15%{
+
+        opacity:.75;
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translateY(-110vh)
+            rotate(360deg)
+            scale(1.15);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    .page{
+
+        padding:
+            25px
+            18px;
+    }
+
+    .page1-icon{
+
+        width:180px;
+        height:180px;
+    }
+
+    .page2-icon{
+
+        width:190px;
+        height:190px;
+    }
+
+    .main-title{
+
+        font-size:35px;
+    }
+
+    .flowers-title{
+
+        font-size:51px;
+    }
+
+    .flower-container{
+
+        width:285px;
+    }
+
+    .flowers{
+
+        height:340px;
+    }
+
+    .envelope{
+
+        width:87px;
+        height:72px;
+    }
+
+    .letter{
+
+        padding:
+            10px
+            5px
+            75px;
+    }
+
+    .letter-heading{
+
+        font-size:48px;
+    }
+
+    .letter p{
+
+        font-size:14px;
+
+        line-height:1.85;
+
+        margin-bottom:22px;
+    }
+
+
+    /* PAGE 5 MOBILE */
+
+    #page5{
+
+        padding-left:10px;
+        padding-right:10px;
+    }
+
+    .photo-marquee{
+
+        max-width:100%;
+
+        margin-top:5px;
+
+        margin-bottom:15px;
+    }
+
+    .photo-track{
+
+        gap:12px;
+
+        animation-duration:15s;
+    }
+
+    .photo-card{
+
+        flex:0 0 125px;
+
+        height:190px;
+
+        border-radius:19px;
+
+        border-width:5px;
+    }
+
+    .photo-caption{
+
+        font-size:13px;
+
+        line-height:1.7;
+
+        max-width:330px;
+
+        padding:
+            0
+            8px;
+    }
+
+    .photo-caption strong{
+
+        font-size:29px;
+
+        margin-bottom:5px;
+    }
+
+    .circle-button{
+
+        width:62px;
+        height:62px;
+
+        font-size:30px;
+    }
+
+    .music-button{
+
+        width:42px;
+        height:42px;
+
+        right:13px;
+        top:13px;
+    }
+
+    /* MODAL MOBILE */
+
+    .modal-card{
+
+        padding:
+            28px
+            20px;
+    }
+
+    .modal-icon{
+
+        width:125px;
+        height:125px;
+    }
+
+    .modal-text{
+
+        font-size:13px;
+    }
+}
+
+
+/* =====================================================
+   SMALL HEIGHT
+===================================================== */
+
+@media(max-height:650px){
+
+    .page{
+
+        align-items:flex-start;
+
+        padding-top:18px;
+    }
+
+    .page1-icon{
+
+        width:145px;
+        height:145px;
+    }
+
+    .page2-icon{
+
+        width:150px;
+        height:150px;
+    }
+
+    .flowers{
+
+        height:275px;
+    }
+
+    .flowers-title{
+
+        font-size:45px;
+    }
+
+    .photo-card{
+
+        height:185px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND MUSIC
+===================================================== -->
+
+<audio
+    id="backgroundMusic"
+    src="music.mp3"
+    loop
+    preload="auto">
+</audio>
+
+
+<!-- =====================================================
+     MUSIC BUTTON
+===================================================== -->
+
+<button
+    class="music-button"
+    id="musicButton">
+
+    ♫
+
+</button>
+
+
+<div class="website">
+
+
+<!-- =====================================================
+     PAGE 1
+===================================================== -->
+
+<section
+    class="page active"
+    id="page1">
+
+    <div class="page-content">
+
+        <div class="sparkle a">✦</div>
+        <div class="sparkle b">✧</div>
+        <div class="sparkle c">✦</div>
+        <div class="sparkle d">✧</div>
+
+
+        <img
+            src="icon1.webp"
+            class="page1-icon"
+            alt="Cute icon">
+
+
+        <h1 class="main-title">
+            HEY BABY...
+        </h1>
+
+
+        <p class="main-subtitle">
+            CAN YOU GIVE ME A LITTLE MOMENT?
+        </p>
+
+
+        <div class="choice-buttons">
+
+            <button
+                class="circle-button"
+                id="noButton">
+
+                ×
+
+            </button>
+
+
+            <button
+                class="circle-button"
+                id="yesButton">
+
+                ✓
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 2
+===================================================== -->
+
+<section
+    class="page"
+    id="page2">
+
+    <div class="page-content">
+
+        <div class="sparkle a">✦</div>
+        <div class="sparkle b">✧</div>
+
+
+        <img
+            src="icon2.webp"
+            class="page2-icon"
+            alt="Cute sad icon">
+
+
+        <h1 class="main-title">
+            AW PLEASE?
+        </h1>
+
+
+        <p class="main-subtitle">
+            I REALLY WANT TO SAY SOMETHING TO YOU...
+        </p>
+
+
+        <button
+            class="circle-button"
+            id="backButton">
+
+            ←
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 3
+===================================================== -->
+
+<section
+    class="page"
+    id="page3">
+
+    <div class="page-content">
+
+        <div class="sparkle a">✦</div>
+        <div class="sparkle b">✧</div>
+
+
+        <h1 class="flowers-title">
+            Flowers for you
+        </h1>
+
+
+        <p class="flowers-subtitle">
+            A LITTLE SOMETHING FROM ME
+        </p>
+
+
+        <div class="flower-container">
+
+
+            <img
+                src="icon3.webp"
+                class="flowers"
+                alt="Flowers">
+
+
+            <img
+                src="icon4.webp"
+                class="envelope"
+                id="envelope"
+                alt="Envelope">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 4 — SURAT
+     TETAP ADA
+===================================================== -->
+
+<section
+    class="page"
+    id="page4">
+
+    <div class="letter">
+
+
+        <h1 class="letter-heading">
+            I'm Really Sorry, My Love.
+        </h1>
+
+
+        <p>
+            hallo dd yang lucuuu, maafin aku yaa soal kemarin pas call an, aku tau aku salah karena pas sodara kamu dateng aku malah langsung ngilang dari kamera dan lama ga balik, aku ngerti kalo kamu jadi kesel dan ngambek.
+        </p>
+
+        <p>
+            aku bukan bermaksud untuk ngehindar dari kamu atau saudara kamu kok, aku cuman panik dan reflek langsung kabur, tapi aku sadar itu malah bikin kamu ga enak dan buat kamu ga mood sama aku, maafin aku yaa dd pliss, aku janji lain kali ga bakal kayak gitu lagii, jangan ngambek lama lamaa dong dd, aku ga enak kalau kamu marah and cuek sama aku gituu🫰🏻❤️
+            i miss uu dd🫰🏻✨
+        </p>
+
+        <p>
+            semogaa kamu maafin aku yaa
+        </p>
+
+
+        <p
+            style="
+                text-align:center;
+                font-size:22px;
+                color:#9c3042;
+            ">
+
+            I'm really sorry, dd 🤍
+
+        </p>
+
+
+        <p class="signature">
+
+            I love you.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PAGE 5 — 4 FOTO PORTRAIT
+===================================================== -->
+
+<section
+    class="page"
+    id="page5">
+
+    <div class="page-content">
+
+        <div class="sparkle a">✦</div>
+        <div class="sparkle b">✧</div>
+
+
+        <div class="photo-marquee">
+
+            <div class="photo-track">
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto1.jpg"
+                        alt="Foto 1">
+
+                </div>
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto2.jpeg"
+                        alt="Foto 2">
+
+                </div>
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto3.jpeg"
+                        alt="Foto 3">
+
+                </div>
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto4.jpeg"
+                        alt="Foto 4">
+
+                </div>
+
+
+                <!-- DUPLIKAT -->
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto1.jpg"
+                        alt="Foto 1">
+
+                </div>
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto2.jpeg"
+                        alt="Foto 2">
+
+                </div>
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto3.jpeg"
+                        alt="Foto 3">
+
+                </div>
+
+
+                <div class="photo-card">
+
+                    <img
+                        src="foto4.jpeg"
+                        alt="Foto 4">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <p class="photo-caption">
+
+            <strong>
+                 I'm sorry baby
+            </strong>
+
+            I'm sorry i was rude with you for several days and I was torturing you so hard 👉👈🥺
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MODAL AMPLOP
+     TETAP ADA
+===================================================== -->
+
+<div
+    class="modal"
+    id="letterModal">
+
+    <div class="modal-card">
+
+
+        <img
+            src="icon5.webp"
+            class="modal-icon"
+            alt="Letter icon">
+
+
+        <p class="modal-text">
+
+            I'm sorry i cannot says some more or express my emotional by words. Hope you understand that,i prefer do by act🥺
+
+        </p>
+
+
+        <button
+            class="modal-button"
+            id="openLetter">
+
+            Next ♡
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   ELEMENT
+===================================================== */
+
+const music =
+    document.getElementById("backgroundMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+const modal =
+    document.getElementById("letterModal");
+
+
+let musicStarted = false;
+
+
+/* =====================================================
+   MUSIC AUTOPLAY
+===================================================== */
+
+window.addEventListener(
+    "load",
+    function(){
+
+        music.volume = 0.35;
+
+        const attempt =
+            music.play();
+
+
+        if(attempt !== undefined){
+
+            attempt
+                .then(function(){
+
+                    musicStarted = true;
+
+                    musicButton.classList.add(
+                        "playing"
+                    );
+
+                })
+                .catch(function(){
+
+                });
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   START MUSIC
+===================================================== */
+
+function startMusic(){
+
+    if(musicStarted){
+
+        return;
+
+    }
+
+
+    music.volume = 0.35;
+
+
+    music.play()
+        .then(function(){
+
+            musicStarted = true;
+
+            musicButton.classList.add(
+                "playing"
+            );
+
+        })
+        .catch(function(){});
+
+}
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+musicButton.addEventListener(
+    "click",
+    function(){
+
+        if(music.paused){
+
+            music.play();
+
+            musicButton.classList.add(
+                "playing"
+            );
+
+            musicStarted = true;
+
+        }else{
+
+            music.pause();
+
+            musicButton.classList.remove(
+                "playing"
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+function goToPage(number){
+
+    startMusic();
+
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(page){
+
+            page.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    const target =
+        document.getElementById(
+            "page" + number
+        );
+
+
+    if(target){
+
+        target.classList.add(
+            "active"
+        );
+
+        target.scrollTop = 0;
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE 1 — YES
+===================================================== */
+
+document
+    .getElementById("yesButton")
+    .addEventListener(
+        "click",
+        function(){
+
+            startMusic();
+
+            goToPage(3);
+
+            createHearts(10);
+
+        }
+    );
+
+
+/* =====================================================
+   PAGE 1 — NO
+===================================================== */
+
+document
+    .getElementById("noButton")
+    .addEventListener(
+        "click",
+        function(){
+
+            startMusic();
+
+            goToPage(2);
+
+            createHearts(7);
+
+        }
+    );
+
+
+/* =====================================================
+   PAGE 2 — BACK
+===================================================== */
+
+document
+    .getElementById("backButton")
+    .addEventListener(
+        "click",
+        function(){
+
+            startMusic();
+
+            goToPage(1);
+
+        }
+    );
+
+
+/* =====================================================
+   OPEN ENVELOPE
+   PAGE 3 → MODAL
+===================================================== */
+
+document
+    .getElementById("envelope")
+    .addEventListener(
+        "click",
+        function(){
+
+            startMusic();
+
+            modal.classList.add(
+                "show"
+            );
+
+            createHearts(15);
+
+        }
+    );
+
+
+/* =====================================================
+   OPEN LETTER BUTTON
+   MODAL → PAGE 5 FOTO
+===================================================== */
+
+document
+    .getElementById("openLetter")
+    .addEventListener(
+        "click",
+        function(){
+
+            startMusic();
+
+            modal.classList.remove(
+                "show"
+            );
+
+
+            setTimeout(
+                function(){
+
+                    /*
+                       LANGSUNG KE PAGE 5 FOTO
+                       BUKAN PAGE 4 SURAT
+                    */
+
+                    goToPage(5);
+
+                    createHearts(18);
+
+                },
+                350
+            );
+
+        }
+    );
+
+
+/* =====================================================
+   CLOSE MODAL
+===================================================== */
+
+modal.addEventListener(
+    "click",
+    function(event){
+
+        if(event.target === modal){
+
+            modal.classList.remove(
+                "show"
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   KEYBOARD ESC
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            modal.classList.remove(
+                "show"
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   HEART CREATOR
+===================================================== */
+
+function createHearts(amount){
+
+    for(
+        let i = 0;
+        i < amount;
+        i++
+    ){
+
+        setTimeout(
+            function(){
+
+                const heart =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                heart.className =
+                    "heart";
+
+
+                heart.innerHTML =
+                    Math.random() > .5
+                    ? "♡"
+                    : "♥";
+
+
+                heart.style.left =
+                    Math.random() * 100 +
+                    "vw";
+
+
+                heart.style.fontSize =
+                    (
+                        12 +
+                        Math.random() * 18
+                    ) +
+                    "px";
+
+
+                heart.style.animationDuration =
+                    (
+                        4 +
+                        Math.random() * 4
+                    ) +
+                    "s";
+
+
+                document.body.appendChild(
+                    heart
+                );
+
+
+                setTimeout(
+                    function(){
+
+                        heart.remove();
+
+                    },
+                    8000
+                );
+
+
+            },
+            i * 140
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   RANDOM HEART
+===================================================== */
+
+setInterval(
+    function(){
+
+        const activePage =
+            document.querySelector(
+                ".page.active"
+            );
+
+
+        if(
+            activePage &&
+            Math.random() > .55
+        ){
+
+            createHearts(1);
+
+        }
+
+    },
+    3200
+);
+
+
+/* =====================================================
+   FIRST INTERACTION = MUSIC
+===================================================== */
+
+document.addEventListener(
+    "click",
+    function(){
+
+        startMusic();
+
+    },
+    {
+        passive:true
+    }
+);
+
+</script>
+
+</body>
+</html>
